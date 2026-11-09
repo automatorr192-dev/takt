@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.env*
+.impeccable/
+.preview*.log
+!.env.example
+
+.npm-cache/
+design/*.png
+design/renders/
+design/lighthouse*.json

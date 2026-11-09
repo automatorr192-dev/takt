@@ -1,0 +1,3 @@
+- Animorio: https://animorio.com/demo/orologio-in-vista-esplosa/index.html?parti=0.4 — inspected live exploded-view scroll, mechanism only; no source reuse.
+- YELM / Musemind: https://dribbble.com/shots/27626218-YELM-Luxury-Watch-Ecommerce-Website-Web-Design — inspected steel/blue palette, product macro scale and light editorial sections.
+- Lumenora / Dmytro Demianenko: https://dribbble.com/shots/27755801-Landing-Page-Lumenora-Luxury-Watch — inspected editorial typography and asymmetric composition.

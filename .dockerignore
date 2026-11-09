@@ -1,0 +1,8 @@
+node_modules
+dist
+.git
+.npm-cache
+.impeccable
+.preview*.log
+design
+.env*

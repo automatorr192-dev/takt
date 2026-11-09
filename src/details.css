@@ -1,0 +1,161 @@
+﻿.takt-details {
+  padding: clamp(48px, 7vw, 108px) 8.4%;
+  color: var(--ink);
+  background: var(--ground);
+  font-family: 'Manrope', sans-serif;
+}
+
+.takt-details__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5.5vw, 80px);
+  max-width: 1440px;
+  margin-inline: auto;
+}
+
+.takt-details__figure {
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 3vw, 44px);
+  color: var(--white);
+  background: var(--accent);
+}
+
+.takt-details__drawing {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  transition: transform 600ms cubic-bezier(.22, 1, .36, 1);
+}
+
+.takt-details__case,
+.takt-details__rim,
+.takt-details__hour,
+.takt-details__minute,
+.takt-details__hand,
+.takt-details__second,
+.takt-details__dimension,
+.takt-details__construction { stroke: currentColor; }
+
+.takt-details__case { stroke-width: 1.6; }
+.takt-details__rim { stroke-width: .8; opacity: .65; }
+.takt-details__hour { stroke-width: 2.5; }
+.takt-details__minute { stroke-width: 1; opacity: .7; }
+.takt-details__construction { stroke-width: .8; opacity: .25; }
+.takt-details__dimension { stroke-width: .8; opacity: .65; }
+.takt-details__hand { stroke-width: 4; stroke-linecap: round; }
+.takt-details__second { stroke-width: 1; }
+.takt-details__pin { fill: currentColor; }
+
+.takt-details__figure-caption {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.takt-details__figure-label { font-size: 12px; line-height: 1.75; color: var(--white); }
+
+.takt-details__measurement {
+  font-size: clamp(40px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.035em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.takt-details__unit { font-size: 16px; letter-spacing: 0; }
+.takt-details__content { min-width: 0; }
+
+.takt-details__heading {
+  margin: 0;
+  font-size: clamp(38px, 4.2vw, 62px);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+
+.takt-details__emphasis {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.18em;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -.025em;
+}
+
+.takt-details__intro {
+  max-width: 44ch;
+  margin: 24px 0 32px;
+  font-size: 15px;
+  line-height: 1.85;
+  color: var(--muted);
+}
+
+.takt-details__table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.takt-details__table-caption {
+  padding: 0 0 16px;
+  text-align: left;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.takt-details__row { border-top: 1px solid var(--line); }
+.takt-details__row:last-child { border-bottom: 1px solid var(--line); }
+
+.takt-details__term,
+.takt-details__value {
+  padding: 15px 0;
+  vertical-align: top;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.takt-details__term { width: 43%; padding-right: 16px; font-weight: 400; color: var(--muted); }
+.takt-details__value { font-weight: 500; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.takt-details__note {
+  max-width: 48ch;
+  margin: 22px 0 0;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .takt-details__figure:hover .takt-details__drawing { transform: translateY(-4px); }
+}
+
+@media (max-width: 960px) {
+  .takt-details { padding-inline: 5%; }
+  .takt-details__layout { gap: 32px; }
+  .takt-details__heading { font-size: 40px; }
+}
+
+@media (max-width: 720px) {
+  .takt-details { padding: 48px 24px 64px; }
+  .takt-details__layout { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .takt-details__figure { padding: 24px; }
+  .takt-details__drawing { max-width: 440px; margin-inline: auto; }
+  .takt-details__heading { font-size: clamp(38px, 7vw, 50px); }
+  .takt-details__intro { max-width: 48ch; margin-top: 20px; font-size: 15px; }
+  .takt-details__measurement { font-size: 48px; }
+  .takt-details__term { width: 42%; padding-right: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .takt-details__drawing { transition: none; transform: none; }
+}
