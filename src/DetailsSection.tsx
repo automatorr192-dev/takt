@@ -1,5 +1,6 @@
 ﻿import { useId } from 'react'
 import './details.css'
+import { Words } from './ScrollMotion'
 
 const specifications = [
   ['Диаметр', '38 мм'],
@@ -15,7 +16,7 @@ export default function DetailsSection() {
   return (
     <section className="takt-details" aria-labelledby={headingId}>
       <div className="takt-details__layout">
-        <figure className="takt-details__figure">
+        <figure className="takt-details__figure" data-reveal="rise">
           <svg className="takt-details__drawing" viewBox="0 0 480 480" fill="none" aria-hidden="true" focusable="false">
             <path className="takt-details__construction" d="M240 4v472M28 240h424" />
             <path className="takt-details__case" d="M174 94V32h132v62M174 386v62h132v-62" />
@@ -45,7 +46,7 @@ export default function DetailsSection() {
         </figure>
 
         <div className="takt-details__content">
-          <h2 className="takt-details__heading" id={headingId}>Всё на<br /><em className="takt-details__emphasis">своём месте.</em></h2>
+          <h2 className="takt-details__heading" id={headingId} data-reveal="words"><Words text="Всё на"/><br /><em className="takt-details__emphasis"><Words text="своём месте."/></em></h2>
           <p className="takt-details__intro">Круглый стальной корпус, ясный циферблат и механика, которую не хочется прятать. Form 01 — идея часов, в которых каждая деталь продолжает общую форму.</p>
           <table className="takt-details__table">
             <caption className="takt-details__table-caption">Form 01 в деталях</caption>

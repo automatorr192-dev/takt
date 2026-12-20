@@ -155,7 +155,7 @@ function Watch({ progress, progressRef, dialColor, reducedMotion, compact, onRea
     </group>
 
     <group ref={face} position={[0, 0, .25]}>
-      <mesh rotation={[PI / 2, 0, 0]}><cylinderGeometry args={[1.035, 1.035, .038, 96]} /><meshPhysicalMaterial color={dialColor || '#082d49'} metalness={.16} roughness={.29} envMapIntensity={.45} clearcoat={.22} clearcoatRoughness={.32} /></mesh>
+      <mesh rotation={[PI / 2, 0, 0]}><cylinderGeometry args={[1.035, 1.035, .038, 96]} /><meshPhysicalMaterial color={dialColor || '#0755db'} metalness={.08} roughness={.36} envMapIntensity={.18} toneMapped={dialColor !== '#0755db'} clearcoat={.12} clearcoatRoughness={.32} /></mesh>
       <mesh position={[0, 0, .025]}><circleGeometry args={[1.018, 96]} /><meshBasicMaterial map={assets.markings} transparent depthWrite={false} /></mesh>
       <mesh geometry={assets.chapter} material={polish} />
       {Array.from({ length: 12 }, (_, i) => {

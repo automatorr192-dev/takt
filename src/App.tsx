@@ -1,10 +1,11 @@
 import { Component, Suspense, lazy, useEffect, useId, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import DetailsSection from './DetailsSection'
+import { Words, useScrollReveals } from './ScrollMotion'
 
 const WatchScene = lazy(() => import('./WatchScene'))
 const finishes = [
-  { id: 'blue', name: 'Глубокий синий', color: '#082d49', price: 48000 },
+  { id: 'blue', name: 'Глубокий синий', color: '#0755db', price: 48000 },
   { id: 'silver', name: 'Тёплое серебро', color: '#c1bbaa', price: 48000 },
   { id: 'black', name: 'Мягкий графит', color: '#252b2e', price: 52000 },
 ]
@@ -20,7 +21,7 @@ function Brand({ footer = false }: { footer?: boolean }) {
   return <a className={'brand' + (footer ? ' brand-footer' : '')} href="#top" aria-label="TAKT — в начало"><svg width="31" height="31" viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="13" stroke="currentColor" strokeWidth="1.3"/><path d="M16 7v9l6 4" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round"/><circle cx="16" cy="16" r="1.5" fill="currentColor"/></svg><span>TAKT<span className="brand-dot">®</span></span></a>
 }
 
-function WatchPoster({ color = '#1e3d59' }: { color?: string }) {
+function WatchPoster({ color = '#0755db' }: { color?: string }) {
   const svgId = useId().replaceAll(':', '')
   return <svg className="watch-poster" viewBox="0 0 420 620" fill="none" role="img" aria-label="Механические часы TAKT с металлическим браслетом"><defs><linearGradient id={`${svgId}-steel`} x1="100" y1="0" x2="290" y2="0" gradientUnits="userSpaceOnUse"><stop stopColor="#898e91"/><stop offset=".22" stopColor="#e5e5e1"/><stop offset=".45" stopColor="#a3a8a9"/><stop offset=".65" stopColor="#fafbf8"/><stop offset="1" stopColor="#7a8185"/></linearGradient><radialGradient id={`${svgId}-dial`}><stop stopColor={color}/><stop offset="1" stopColor="#101d27"/></radialGradient></defs><g transform="rotate(-15 210 310)"><rect x="151" y="30" width="118" height="560" rx="22" fill={`url(#${svgId}-steel)`}/>{Array.from({length:23},(_,i)=><path key={i} d={`M152 ${50+i*23}h116`} stroke="#747b7d" strokeOpacity=".45"/>)}<circle cx="210" cy="310" r="123" fill={`url(#${svgId}-steel)`}/><circle cx="210" cy="310" r="107" fill={`url(#${svgId}-dial)`}/><circle cx="210" cy="310" r="99" stroke="#c9d0cb" strokeWidth=".6"/>{Array.from({length:12},(_,i)=><path key={i} d="M210 218v11" transform={`rotate(${i*30} 210 310)`} stroke="#e0e4df" strokeWidth={i%3===0?4:2}/>)}<text x="210" y="274" textAnchor="middle" fill="#e2e6e1" fontSize="16" fontFamily="Manrope, sans-serif" letterSpacing="4">TAKT</text><text x="210" y="354" textAnchor="middle" fill="#c1c9c5" fontSize="7" fontFamily="Manrope, sans-serif" letterSpacing="2">AUTOMATIC</text><path d="M210 310l-40-32M210 310l54-46" stroke="#edf0e9" strokeWidth="5" strokeLinecap="round"/><path d="M210 310l-25 63" stroke="#c4d3df" strokeWidth="1.2"/><circle cx="210" cy="310" r="5" fill="#e3e7e1"/><rect x="333" y="295" width="13" height="28" rx="4" fill={`url(#${svgId}-steel)`}/></g></svg>
 }
@@ -67,6 +68,7 @@ export default function App() {
   const currentChapter = useRef(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const reduced = useReducedMotion()
+  useScrollReveals(reduced)
   const totalCount = cart.reduce((sum, item) => sum + item.quantity, 0)
   const total = cart.reduce((sum, item) => sum + (finishes.find(f => f.id === item.id)?.price || 0) * item.quantity, 0)
   const chapter = reduced ? 0 : progress < .18 ? 0 : progress < .49 ? 1 : progress < .76 ? 2 : 3
@@ -102,7 +104,7 @@ export default function App() {
       const delta = previousTime ? Math.min((time - previousTime) / 1000, .05) : 1 / 60
       previousTime = time
       const distance = target - sceneProgress.current
-      const step = Math.max(-.62 * delta, Math.min(.62 * delta, distance * (1 - Math.exp(-11 * delta))))
+      const step = Math.max(-.42 * delta, Math.min(.42 * delta, distance * (1 - Math.exp(-8 * delta))))
       const next = Math.abs(distance) < .0003 ? target : sceneProgress.current + step
       sceneProgress.current = next
       if (progressBar.current) progressBar.current.style.transform = `scaleX(${next})`
@@ -198,9 +200,11 @@ export default function App() {
 
       <div className="material-strip"><p>Механика.<br/><em>Не магия.</em></p><span>Движение руки становится движением стрелок.<br/>В этом простом превращении — весь характер TAKT.</span><a href="#specifications">Разобраться в деталях <Arrow small/></a></div>
 
+      <section className="rhythm section-wrap" aria-label="Свой ритм"><p data-reveal="words"><Words text="Точность."/><br/><Words text="Без суеты."/><br/><em><Words text="В вашем ритме."/></em></p><span data-reveal="rise">Не торопить секунды.<br/>Замечать каждую.</span></section>
+
       <section className="collection section-wrap" id="collection" tabIndex={-1}>
-        <div className="section-heading"><h2>Один характер.<br/><em>Три настроения.</em></h2><div><p>Время меняется.<br/>Хорошая форма остаётся.</p><span className="collection-count">Коллекция Form 01 / 3 исполнения</span></div></div>
-        <div className="product-grid">{finishes.map((item, i) => <article className="product" key={item.id}>
+        <div className="section-heading"><h2 data-reveal="words"><Words text="Один характер."/><br/><em><Words text="Три настроения."/></em></h2><div><p>Время меняется.<br/>Хорошая форма остаётся.</p><span className="collection-count">Коллекция Form 01 / 3 исполнения</span></div></div>
+        <div className="product-grid">{finishes.map((item, i) => <article className="product" key={item.id} data-reveal="rise">
           <div className="product-visual"><span className="product-code">FORM 01 / {String(i + 1).padStart(2, '0')}</span><ProductArt finish={item}/><button className="product-quick" aria-label={`Добавить Form 01 ${item.name} в корзину`} onClick={() => addToCart(item)} disabled={(cart.find(x => x.id === item.id)?.quantity || 0) >= 9}>{added === item.id ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke="currentColor" strokeWidth="1.5"/></svg> : <span aria-hidden="true">+</span>}</button></div>
           <div className="product-details"><div><h3>Form 01</h3><p><span style={{ background: item.color }}/>{item.name}</p></div><span className="product-price">{money(item.price)}</span></div>
           <button className="product-add" onClick={() => addToCart(item)} disabled={(cart.find(x => x.id === item.id)?.quantity || 0) >= 9}>{added === item.id ? 'Добавлено в корзину' : 'Добавить в корзину'}<Arrow small/></button>
@@ -211,11 +215,11 @@ export default function App() {
       <div id="specifications"><DetailsSection/></div>
 
       <section className="approach section-wrap" id="approach">
-        <div className="approach-intro"><h2>Пусть мир спешит.<br/><em>Вы — в своём темпе.</em></h2><p>Мы верим в вещи, к которым привязываются.<br/>В точность без суеты. В детали без лишних слов.<br/>И во время, которое принадлежит только вам.</p></div>
-        <div className="design-statement"><div className="statement-dial" aria-hidden="true">{Array.from({length:60},(_,i)=><i key={i} className={i%5===0?'hour-mark':''} style={{transform:`rotate(${i*6}deg)`}}/>)}<div className="statement-hand hour-hand"/><div className="statement-hand minute-hand"/><div className="statement-hand second-hand"/><span className="dial-center"/><span className="dial-word">TAKT</span></div><div className="statement-copy"><p>Меньше шума.<br/>Больше <em>смысла.</em></p><span>Красота механики — в её честности.<br/>Каждая деталь здесь зачем-то нужна.</span><a className="text-link" href="#top">Рассмотреть ближе <Arrow small/></a></div></div>
+        <div className="approach-intro"><h2 data-reveal="words"><Words text="Пусть мир спешит."/><br/><em><Words text="Вы — в своём темпе."/></em></h2><p>Мы верим в вещи, к которым привязываются.<br/>В точность без суеты. В детали без лишних слов.<br/>И во время, которое принадлежит только вам.</p></div>
+        <div className="design-statement"><div className="statement-dial" aria-hidden="true">{Array.from({length:60},(_,i)=><i key={i} className={i%5===0?'hour-mark':''} style={{transform:`rotate(${i*6}deg)`}}/>)}<div className="statement-hand hour-hand"/><div className="statement-hand minute-hand"/><div className="statement-hand second-hand"/><span className="dial-center"/><span className="dial-word">TAKT</span></div><div className="statement-copy"><p data-reveal="words"><Words text="Меньше шума."/><br/><Words text="Больше"/> <em><Words text="смысла."/></em></p><span>Красота механики — в её честности.<br/>Каждая деталь здесь зачем-то нужна.</span><a className="text-link" href="#top">Рассмотреть ближе <Arrow small/></a></div></div>
       </section>
 
-      <section className="questions section-wrap" id="questions"><h2>Несколько<br/><em>точных ответов.</em></h2><div className="faq-list">{faqItems.map((item, i) => <div className="faq-item" key={item.q}><h3><button aria-expanded={faq === i} aria-controls={`answer-${i}`} onClick={() => setFaq(faq === i ? null : i)}>{item.q}<span aria-hidden="true">{faq === i ? '−' : '+'}</span></button></h3><div className="faq-answer" id={`answer-${i}`} hidden={faq !== i}><p>{item.a}</p></div></div>)}</div></section>
+      <section className="questions section-wrap" id="questions"><h2 data-reveal="words"><Words text="Несколько"/><br/><em><Words text="точных ответов."/></em></h2><div className="faq-list">{faqItems.map((item, i) => <div className="faq-item" key={item.q}><h3><button aria-expanded={faq === i} aria-controls={`answer-${i}`} onClick={() => setFaq(faq === i ? null : i)}>{item.q}<span aria-hidden="true">{faq === i ? '−' : '+'}</span></button></h3><div className="faq-answer" id={`answer-${i}`} hidden={faq !== i}><p>{item.a}</p></div></div>)}</div></section>
 
       <footer className="site-footer section-wrap"><div className="footer-top"><Brand footer/><a className="back-top" href="#top">В начало <Arrow down small/></a></div><div className="footer-motto">Время быть <em>собой.</em></div><div className="footer-bottom"><span>© TAKT, 2026</span><span>Авторский концепт часового магазина</span><span>Дизайн, который можно почувствовать.</span></div></footer>
     </main>
